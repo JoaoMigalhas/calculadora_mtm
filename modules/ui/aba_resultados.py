@@ -1,8 +1,3 @@
-# =============================================================================
-# modules/ui/aba_resultados.py
-# Renderiza a aba de Resultados e Produtividade
-# =============================================================================
-
 import pandas as pd
 import streamlit as st
 from datetime import datetime
@@ -11,14 +6,6 @@ from modules.relatorio import gerar_relatorio
 
 
 def render_aba_resultados():
-    """
-    Aba com:
-      - Tabela de ações registradas
-      - Métricas de produtividade por unidade
-      - Tabela comparativa entre todas as unidades
-      - Calculadora de meta de produção
-      - Botão de exportar relatório Excel
-    """
     st.subheader("Resultados e Produtividade")
 
     if not st.session_state["historico"]:
@@ -32,16 +19,12 @@ def render_aba_resultados():
     df_final        = pd.DataFrame(st.session_state["historico"])
     tempo_ciclo_min = df_final["Min/peca"].sum()
 
-    # -------------------------------------------------------------------------
     # TABELA DE AÇÕES
-    # -------------------------------------------------------------------------
     st.markdown("#### Ações registradas")
     st.dataframe(df_final, use_container_width=True, hide_index=True)
     st.divider()
 
-    # -------------------------------------------------------------------------
     # MÉTRICAS POR UNIDADE
-    # -------------------------------------------------------------------------
     st.markdown("#### Produtividade por unidade")
 
     # calcular_produtividade retorna lista com tempo e prod para cada unidade
@@ -67,9 +50,7 @@ def render_aba_resultados():
 
     st.divider()
 
-    # -------------------------------------------------------------------------
     # TABELA COMPARATIVA
-    # -------------------------------------------------------------------------
     st.markdown("#### Comparativo entre unidades")
 
     linhas = []
@@ -85,9 +66,7 @@ def render_aba_resultados():
 
     st.divider()
 
-    # -------------------------------------------------------------------------
     # CALCULADORA DE META
-    # -------------------------------------------------------------------------
     st.markdown("#### 🎯 Meta de produção")
 
     nomes_meta = [u["unidade"] for u in st.session_state["unidades"]]
@@ -116,9 +95,7 @@ def render_aba_resultados():
 
     st.divider()
 
-    # -------------------------------------------------------------------------
     # AÇÕES DE CONTROLE E EXPORT
-    # -------------------------------------------------------------------------
     if st.button("🗑️ Limpar histórico de ações", key="btn_limpar_hist_result"):
         st.session_state["historico"] = []
         st.rerun()

@@ -1,28 +1,4 @@
-# =============================================================================
-# modules/calculos.py
-# Toda a lógica de cálculo MTM — sem nenhuma dependência do Streamlit
-# Funções puras: recebem dados, retornam resultados
-# =============================================================================
-
-
 def calcular_acao(linha_mtm, freq: float, qtd: float, fator_unidade: float) -> dict:
-    """
-    Calcula o custo de tempo de uma ação MTM por peça base.
-
-    Lógica:
-      1. Converte frequência de % para decimal (100% → 1.0)
-      2. Multiplica o tempo base por frequência e quantidade → tempo bruto do movimento
-      3. Divide pelo fator da unidade → dilui o tempo pelas peças atendidas
-         Ex: mover 1 pallet (600 peças) leva X seg → cada peça custou X ÷ 600 seg
-
-    Parâmetros:
-      linha_mtm     — linha do DataFrame com os campos TMU, Segundos, Minutos
-      freq          — frequência em % (ex: 100.0)
-      qtd           — quantidade ou distância (ex: 2.0)
-      fator_unidade — quantas peças base a unidade contém (ex: 600 para pallet)
-
-    Retorna dict com tmu_por_peca, seg_por_peca, min_por_peca
-    """
     freq_decimal = freq / 100
 
     tmu_bruto = linha_mtm["TMU"]      * freq_decimal * qtd
@@ -44,16 +20,6 @@ def calcular_acao(linha_mtm, freq: float, qtd: float, fator_unidade: float) -> d
 
 
 def calcular_produtividade(tempo_ciclo_min: float, unidades: list) -> list[dict]:
-    """
-    Dado o tempo de ciclo em min/peça e a lista de unidades cadastradas,
-    retorna a produtividade e tempo por unidade para cada unidade.
-
-    Parâmetros:
-      tempo_ciclo_min — soma de Min/peca de todas as ações
-      unidades        — lista de dicts {"unidade": str, "quantidade": float}
-
-    Retorna lista de dicts com: unidade, fator, tempo_min, tempo_seg, prod_hora
-    """
     resultado = []
     for u in unidades:
         nome_u  = u["unidade"]
@@ -74,16 +40,6 @@ def calcular_produtividade(tempo_ciclo_min: float, unidades: list) -> list[dict]
 
 
 def calcular_meta(tempo_ciclo_min: float, quantidade: float, fator: float) -> dict:
-    """
-    Calcula o tempo necessário para atingir uma meta de produção.
-
-    Parâmetros:
-      tempo_ciclo_min — tempo por peça base em minutos
-      quantidade      — meta desejada na unidade escolhida
-      fator           — peças base por unidade
-
-    Retorna dict com pecas_totais, tempo_min, tempo_horas
-    """
     pecas_totais = quantidade * fator
     tempo_min    = tempo_ciclo_min * pecas_totais
     tempo_horas  = tempo_min / 60

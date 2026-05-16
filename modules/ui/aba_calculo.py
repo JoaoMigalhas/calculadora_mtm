@@ -1,28 +1,9 @@
-# =============================================================================
-# modules/ui/aba_calculo.py
-# Renderiza a aba de Adicionar Ações MTM
-# =============================================================================
-
 import pandas as pd
 import streamlit as st
 from modules.calculos import calcular_acao
 
 
 def render_aba_calculo(df_mtm: pd.DataFrame, tabelas: list[str]):
-    """
-    Aba com filtro em cascata para selecionar movimentos MTM e adicioná-los
-    ao histórico com frequência, quantidade e unidade atendida.
-
-    Filtros em cascata:
-      Tabela → Grupo → Subgrupo → Movimento
-
-    Cada nível filtra o DataFrame e popula o próximo selectbox.
-    Só aparece se houver ao menos uma unidade cadastrada.
-
-    Parâmetros:
-      df_mtm  — DataFrame completo carregado do Excel
-      tabelas — lista de tabelas já ordenadas numericamente
-    """
     st.subheader("Nova Ação MTM")
 
     if not st.session_state["unidades"]:
@@ -30,9 +11,7 @@ def render_aba_calculo(df_mtm: pd.DataFrame, tabelas: list[str]):
                    "**⚙️ Configuração de Unidades** antes de adicionar ações.")
         return
 
-    # -------------------------------------------------------------------------
     # PAINEL DE FILTROS — seleção hierárquica do movimento
-    # -------------------------------------------------------------------------
     with st.container(border=True):
         st.markdown("**1. Selecione o tipo de movimento**")
 
@@ -75,9 +54,7 @@ def render_aba_calculo(df_mtm: pd.DataFrame, tabelas: list[str]):
 
     st.divider()
 
-    # -------------------------------------------------------------------------
     # FORMULÁRIO DA AÇÃO
-    # -------------------------------------------------------------------------
     with st.container(border=True):
         st.markdown("**2. Configure a ação**")
 

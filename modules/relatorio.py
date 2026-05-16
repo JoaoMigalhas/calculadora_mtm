@@ -1,9 +1,3 @@
-# =============================================================================
-# modules/relatorio.py
-# Gera o relatório Excel formatado em memória e retorna bytes para download
-# Sem dependência do Streamlit — função pura que recebe dados e retorna bytes
-# =============================================================================
-
 import io
 import pandas as pd
 from datetime import datetime
@@ -18,13 +12,11 @@ BRANCO      = "FFFFFF"
 
 
 def _borda():
-    """Retorna uma borda fina cinza para todas as células."""
     s = Side(style="thin", color="CCCCCC")
     return Border(left=s, right=s, top=s, bottom=s)
 
 
 def _estilo_cabecalho(cel, texto: str):
-    """Aplica fundo verde escuro com texto branco — usado nos cabeçalhos."""
     cel.value     = texto
     cel.font      = Font(name="Arial", bold=True, color="FFFFFF", size=10)
     cel.fill      = PatternFill("solid", start_color=VERDE)
@@ -33,7 +25,6 @@ def _estilo_cabecalho(cel, texto: str):
 
 
 def _estilo_dado(cel, valor, negrito: bool = False, cor_fundo: str = None):
-    """Aplica estilo padrão a células de dados."""
     cel.value     = valor
     cel.font      = Font(name="Arial", bold=negrito, size=10)
     cel.fill      = PatternFill("solid", start_color=cor_fundo or BRANCO)
@@ -42,14 +33,6 @@ def _estilo_dado(cel, valor, negrito: bool = False, cor_fundo: str = None):
 
 
 def gerar_relatorio(historico: list, unidades: list) -> bytes:
-    """
-    Recebe o histórico de ações e a lista de unidades e gera um Excel
-    formatado com duas abas:
-      - 'Relatorio MTM':         ações detalhadas + totais + resumo por unidade
-      - 'Comparativo por Unidade': tabela de tempo e produtividade por unidade
-
-    Retorna bytes prontos para o st.download_button — sem gravar arquivo em disco.
-    """
     wb  = Workbook()
     ws1 = wb.active
     ws1.title = "Relatorio MTM"
@@ -58,9 +41,7 @@ def gerar_relatorio(historico: list, unidades: list) -> bytes:
     df_hist     = pd.DataFrame(historico)
     tempo_ciclo = df_hist["Min/peca"].sum()
 
-    # =========================================================================
     # ABA 1 — Relatório MTM
-    # =========================================================================
 
     # Título e data de geração
     ws1["A1"]      = "RELATORIO DE ANALISE MTM"
@@ -115,9 +96,7 @@ def gerar_relatorio(historico: list, unidades: list) -> bytes:
 
     ws1.freeze_panes = "A5"
 
-    # =========================================================================
     # ABA 2 — Comparativo por Unidade
-    # =========================================================================
     ws2["A1"]      = "COMPARATIVO DE PRODUTIVIDADE POR UNIDADE"
     ws2["A1"].font = Font(name="Arial", bold=True, size=13, color=VERDE)
 

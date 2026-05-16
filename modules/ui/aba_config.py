@@ -1,21 +1,8 @@
-# =============================================================================
-# modules/ui/aba_config.py
-# Renderiza a aba de Configuração de Unidades
-# =============================================================================
-
 import pandas as pd
 import streamlit as st
 
 
 def render_aba_config():
-    """
-    Aba onde o usuário cadastra a hierarquia de unidades do produto.
-    Exemplo: Peça = 1, Caixa = 12, Pallet = 600
-
-    Lê e escreve em st.session_state["unidades"] e st.session_state["historico"].
-    Limpar unidades também limpa o histórico para evitar inconsistência
-    (ações já adicionadas referenciam unidades que deixariam de existir).
-    """
     st.subheader("Hierarquia de Unidades")
     st.markdown(
         "Defina as unidades do seu produto e **quantas peças base** cada uma contém. "
